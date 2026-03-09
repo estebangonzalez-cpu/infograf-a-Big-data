@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data en Biotecnología - Infografía Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2E7D32;
+            --secondary: #1565C0;
+            --accent: #F57C00;
+            --danger: #C62828;
+            --dark: #37474F;
+            --light: #f5f7fa;
+            --text: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .infographic {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 100vh;
+        }
+        
+        /* Header Animado */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header .subtitle {
+            font-size: 1.4em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .context-box-header {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeIn 1s ease-out 0.4s both;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .context-box-header p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            margin-top: 20px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .badge:hover {
+            transform: scale(1.05);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(245, 124, 0, 0); }
+        }
+        
+        /* Navegación Rápida */
+        .quick-nav {
+            background: var(--dark);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .quick-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        
+        .quick-nav a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Secciones */
+        .section {
+            padding: 50px 40px;
+            border-bottom: 3px solid #ecf0f1;
+        }
+        
+        .section-title {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .section-title:hover {
+            background: #E8F5E9;
+            transform: translateX(10px);
+        }
+        
+        .icon {
+            font-size: 1.3em;
+            transition: transform 0.3s;
+        }
+        
+        .section-title:hover .icon {
+            transform: rotate(360deg);
+        }
+        
+        /* Acordeones */
+        .accordion {
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .accordion-header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0D47A1 100%);
+            color: white;
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%);
+        }
+        
+        .accordion-header::after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+        
+        .accordion.active .accordion-header::after {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background: #f8f9fa;
+        }
+        
+        .accordion.active .accordion-content {
+            max-height: 2000px;
+        }
+        
+        .accordion-body {
+            padding: 25px;
+        }
+        
+        /* Diagramas en PlantUML */
+        .diagram-container {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+            position: relative;
+        }
+        
+        .diagram-title {
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .diagram-description {
+            background: #E3F2FD;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--secondary);
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.95em;
+        }
+        
+        /* Tabs para diagramas */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: #e0e0e0;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .tab-btn:hover {
+            background: #bdbdbd;
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Contenido general */
+        .text-block {
+            font-size: 1.05em;
+            line-height: 1.9;
+            color: var(--text);
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .highlight-box {
+            background: #E8F5E9;
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 3em;
+            opacity: 0.2;
+        }
+        
+        .problem-intro {
+            background: #FFEBEE;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--danger);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .problem-intro h3 {
+            color: var(--danger);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        /* Tarjetas interactivas */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .interactive-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+        
+        .interactive-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .card-title {
+            font-size: 1.3em;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .card-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .card-meta {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #E3F2FD;
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        /* Arquitectura visual */
+        .arch-layer {
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 12px;
+            color: white;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .arch-layer:hover {
+            transform: translateX(20px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .layer-1 { background: linear-gradient(135deg, #37474F 0%, #263238 100%); }
+        .layer-2 { background: linear-gradient(135deg, var(--secondary) 0%, #0D47A1 100%); }
+        .layer-3 { background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%); }
+        .layer-4 { background: linear-gradient(135deg, #D84315 0%, #BF360C 100%); }
+        .layer-5 { background: linear-gradient(135deg, var(--primary) 0%, #1B5E20 100%); }
+        
+        .arch-layer h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .layer-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .arch-layer:hover .layer-details {
+            max-height: 200px;
+        }
+        
+        /* KPIs Animados */
+        .kpi-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1B5E20 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        
+        .kpi-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .kpi-card:hover::before {
+            opacity: 1;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .kpi-number {
+            font-size: 4em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .counter {
+            animation: countUp 2s ease-out;
+        }
+        
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Footer actualizado */
+        .footer-info {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .footer-block h4 {
+            color: #81C784;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .footer-block p {
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .authors-highlight {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .authors-highlight h3 {
+            margin-bottom: 15px;
+            color: #FFD54F;
+        }
+        
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            background: var(--secondary);
+        }
+        
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--accent);
+            cursor: help;
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9em;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .section { padding: 30px 20px; }
+            .quick-nav { display: none; }
+            .kpi-number { font-size: 2.5em; }
+        }
+        
+        /* Animaciones adicionales */
+        .fade-in-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s;
+        }
+        
+        .fade-in-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="infographic">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧬 Big Data en Biotecnología Industrial</h1>
+            <p class="subtitle">Optimización Inteligente de Procesos Fermentativos mediante Analítica Predictiva</p>
+            
+            <div class="context-box-header">
+                <p>
+                    En los procesos de fermentación industrial, <strong>seleccionar el microorganismo adecuado y las condiciones de cultivo es crucial</strong> para garantizar un proceso óptimo. Sin embargo, tomar esta decisión puede resultar complejo porque muchos de estos procesos aún dependen del <strong>método de ensayo y error</strong>, lo que aumenta significativamente el tiempo de desarrollo y genera mayores costos operativos. Esta problemática afecta la competitividad de la industria biotecnológica, retrasando la llegada de productos al mercado y reduciendo los márgenes de rentabilidad.
+                </p>
+            </div>
+            
+            <span class="badge">📊 65,000+ Datos Cinéticos Integrados</span>
+        </div>
+        
+        <!-- Navegación Rápida -->
+        <nav class="quick-nav">
+            <ul>
+                <li><a href="#problema">El Problema</a></li>
+                <li><a href="#diagramas">Diagramas</a></li>
+                <li><a href="#datos">Datos</a></li>
+                <li><a href="#arquitectura">Arquitectura</a></li>
+                <li><a href="#contexto">Contexto</a></li>
+                <li><a href="#impacto">Impacto</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Problema -->
+        <section class="section fade-in-scroll" id="problema">
+            <h2 class="section-title">
+                <span class="icon">⚠️</span>
+                El Desafío de la Fermentación Tradicional
+            </h2>
+            
+            <div class="problem-intro">
+                <h3>🎯 El Problema Central</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    La industria biotecnológica enfrenta una paradoja: mientras la demanda de productos fermentados crece exponencialmente (antibióticos, enzimas, biocombustibles, alimentos funcionales), los métodos de desarrollo de procesos permanecen anclados en metodologías del siglo XX. La selección de cepas y optimización de condiciones mediante ensayo-error no solo es ineficiente, sino que limita la capacidad de innovación y escalamiento industrial.
+                </p>
+            </div>
+            
+            <p class="text-block">
+                Los procesos fermentativos tradicionales presentan <strong>tres limitaciones críticas</strong> que impactan directamente la viabilidad económica y técnica de los proyectos biotecnológicos. Estas limitaciones se manifiestan en tiempos de desarrollo prolongados, costos operativos elevados y falta de reproducibilidad entre lotes de producción.
+            </p>
+            
+            <div class="card-grid">
+                <div class="interactive-card" onclick="toggleDetail(this)">
+                    <span class="card-icon">⏱️</span>
+                    <div class="card-title">Tiempo de Desarrollo</div>
+                    <div class="card-content">
+                        6-18 meses promedio para caracterizar una sola cepa microbiana mediante métodos tradicionales.
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Retraso mercado</span>
+                        <span class="tag">Oportunidad costo</span>
+                    </div>
+                    <div class="detail-content" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #666; font-size: 0.95em;">
+                        Este tiempo incluye: aislamiento de cepas, caracterización fenotípica básica, pruebas de crecimiento en diferentes condiciones, optimización de medio de cultivo, estudios de escalamiento y validación de reproducibilidad. Cada iteración requiere semanas de incubación y análisis manual.
+                    </div>
+                </div>
+                
+                <div class="interactive-card" onclick="toggleDetail(this)">
+                    <span class="card-icon">💰</span>
+                    <div class="card-title">Costos Operativos</div>
+                    <div class="card-content">
+                        $500,000 - $2,000,000 USD invertidos en ensayo-error por cada proceso optimizado.
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Reactivos</span>
+                        <span class="tag">Mano obra</span>
+                        <span class="tag">Equipos</span>
+                    </div>
+                    <div class="detail-content" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #666; font-size: 0.95em;">
+                        Los costos incluyen: medios de cultivo especializados, reactivos analíticos, tiempo de equipos de laboratorio e industrial (bioreactores), mano de obra de personal técnico calificado (biólogos, ingenieros), y oportunidad de mercado perdida durante el desarrollo.
+                    </div>
+                </div>
+                
+                <div class="interactive-card" onclick="toggleDetail(this)">
+                    <span class="card-icon">📉</span>
+                    <div class="card-title">Variabilidad entre Batches</div>
+                    <div class="card-content">
+                        30% de variabilidad debido a falta de control predictivo y dependencia de criterios empíricos.
+                    </div>
+                    <div class="card-meta">
+                        <span class="tag">Calidad</span>
+                        <span class="tag">Reproducibilidad</span>
+                    </div>
+                    <div class="detail-content" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #666; font-size: 0.95em;">
+                        La variabilidad afecta: rendimiento de producto, calidad consistente, cumplimiento de especificaciones regulatorias, prediccibilidad de costos de producción, y confianza del cliente. Requiere controles de calidad extensivos y rechazo de lotes subestándar.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <strong>💡 La Solución mediante Big Data:</strong> La implementación de modelos de 
+                <span class="tooltip">Machine Learning
+                    <span class="tooltip-text">Algoritmos que aprenden patrones de datos históricos para hacer predicciones sobre nuevos datos sin ser programados explícitamente para cada caso.</span>
+                </span> 
+                entrenados con grandes volúmenes de datos cinéticos permite <strong>reducir los experimentos necesarios en un 40%</strong>, mejorar la precisión predictiva al <strong>92%</strong> (vs. 70% de métodos empíricos) y acortar los tiempos de desarrollo de 18 a 6 meses.
+            </div>
+        </section>
+        
+        <!-- SECCIÓN DE DIAGRAMAS (DESPLEGABLE) -->
+        <section class="section fade-in-scroll" id="diagramas" style="background: #f8f9fa;">
+            <h2 class="section-title">
+                <span class="icon">📐</span>
+                Diagramas del Sistema
+            </h2>
+            
+            <p class="text-block">
+                A continuación se presentan los diagramas técnicos que fundamentan la arquitectura del proyecto. Estos diagramas describen el flujo del proceso productivo, la arquitectura de datos ELT, el modelo de almacenamiento y la vista integral del sistema. Haz clic en cada pestaña para visualizar el diagrama correspondiente.
+            </p>
+            
+            <!-- Tabs de navegación de diagramas -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('tab-proceso')">🏭 Proceso Productivo</button>
+                <button class="tab-btn" onclick="showTab('tab-elt')">⚡ Flujo ELT</button>
+                <button class="tab-btn" onclick="showTab('tab-arquitectura')">🏗️ Arquitectura General</button>
+                <button class="tab-btn" onclick="showTab('tab-almacenamiento')">💾 Almacenamiento</button>
+            </div>
+            
+            <!-- Contenido de tabs -->
+            <div id="tab-proceso" class="tab-content active">
+                <div class="accordion active">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Diagrama del Proceso Productivo - Sistema de Fermentación Industrial</span>
+                    </div>
+                    <div class="accordion-content" style="max-height: 2000px;">
+                        <div class="accordion-body">
+                            <div class="diagram-title">🏭 Flujo del Proceso Fermentativo con Puntos de Generación de Datos</div>
+                            <div class="diagram-container" id="diagram-proceso">
+                                <button class="copy-btn" onclick="copyDiagram('diagram-proceso')">📋 Copiar PlantUML</button>
+@startuml
+!theme cerulean-outline
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+
+title Sistema de Fermentación Industrial - Proceso Productivo y Puntos de Datos
+
+|#E3F2FD|Preparación|
+|#E8F5E9|Inoculación|
+|#FFF3E0|Fermentación|
+|#FCE4EC|Monitoreo|
+|#F3E5F5|Cosecha|
+
+|Preparación|
+start
+:Recepción de cepas
+microbianas;
+note right
+  **Datos generados:**
+  - Código de cepa
+  - Origen biológico
+  - Fecha de recepción
+  - Metadatos: BacDive, JGI IMG
+end note
+
+:Preparación del medio
+de cultivo;
+note right
+  **Datos generados:**
+  - Composición del medio (pH, nutrientes)
+  - Volumen preparado
+  - Temperatura objetivo
+  - **Variables:** pH inicial, concentración sustrato
+end note
+
+|Inoculación|
+:Inoculación del
+bioreactor;
+note right
+  **Datos generados:**
+  - Densidad óptica inicial (OD₀)
+  - Volumen de inóculo
+  - Tiempo de inoculación
+  - **Evento:** Inicio de batch
+end note
+
+|Fermentación|
+:Fermentación
+(batch);
+note right
+  **Sistemas automatizados:**
+  - Control de temperatura (PLC)
+  - Control de pH (sensores)
+  - Agitación controlada
+  - Flujo de gases (O₂, CO₂)
+end note
+
+|Monitoreo|
+while (¿Fermentación activa?) is (sí)
+  :Medición en tiempo real;
+  note right
+    **Datos generados cada 15 min:**
+    - **Variables proceso:** pH, T°, OD, agitación
+    - **Variables estado:** oxígeno disuelto, CO₂
+    - **Variables negocio:** biomasa acumulada, producto formado
+  end note
+  
+  :Almacenamiento en
+  sistema LIMS/SCADA;
+  note right
+    **Metadatos:**
+    - Timestamp preciso
+    - ID del bioreactor
+    - Operador responsable
+    - Lote número
+  end note
+  
+  if (¿Condiciones óptimas?) then (no)
+    :Ajuste de parámetros
+    (feedback automático);
+    note right
+      **Evento:** Desviación detectada
+      **Decisión:** Ajuste de setpoints
+    end note
+  else (sí)
+    :Continuar fermentación;
+  endif
+endwhile (no)
+
+|Cosecha|
+:Detención del proceso;
+note right
+  **Evento:** Fin de batch
+  **Datos:** Tiempo total, rendimiento final
+end note
+
+:Análisis de rendimiento;
+note right
+  **Datos de negocio:**
+  - μmax (tasa crecimiento máxima)
+  - λ (tiempo latencia)
+  - Yx/s (rendimiento biomasa/sustrato)
+  - Productividad (g/L·h)
+  - Eficiencia del proceso (%)
+end note
+
+:Clasificación de cepa
+vs. condiciones;
+note right
+  **Integración con Big Data:**
+  - Comparación con histórico ComBase
+  - Predicción de comportamiento
+  - Recomendación de optimización
+end note
+
+:Decisión: ¿Cepa óptima
+para estas condiciones?;
+if (¿Mejor opción?) then (sí)
+  :Escalar a producción
+  industrial;
+  note right
+    **Impacto:** 
+    - Reducción 40% ensayos error
+    - Mejora productividad
+  end note
+else (no)
+  :Seleccionar nueva cepa
+  o ajustar condiciones;
+  :Retornar a preparación;
+  detach
+endif
+
+stop
+
+legend right
+  |= Color |= Etapa |= Sistema de Datos |
+  |<#E3F2FD>| Preparación | LIMS, Metadatos taxonómicos |
+  |<#E8F5E9>| Inoculación | Registro batch, timestamp |
+  |<#FFF3E0>| Fermentación | Sensores IoT, PLC, SCADA |
+  |<#FCE4EC>| Monitoreo | Data Lake (streaming), Kafka |
+  |<#F3E5F5>| Cosecha | Data Warehouse, ML Models |
+endlegend
+
+@enduml
+                            </div>
+                            <div class="diagram-description">
+                                <strong>Descripción:</strong> Este diagrama de actividad UML muestra el flujo completo del proceso fermentativo industrial, desde la recepción de cepas hasta la decisión de escalamiento. Destaca los <strong>puntos de generación de datos</strong> en cada etapa, diferenciando entre variables de proceso, eventos, estados y metadatos. Las etapas están coloreadas según el sistema de datos responsable, mostrando la integración entre operación física y arquitectura de información.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tab-elt" class="tab-content">
+                <div class="accordion active">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Diagrama del Flujo ELT (Extract-Load-Transform)</span>
+                    </div>
+                    <div class="accordion-content" style="max-height: 2000px;">
+                        <div class="accordion-body">
+                            <div class="diagram-title">⚡ Pipeline ELT - Extracción, Carga y Transformación de Datos</div>
+                            <div class="diagram-container" id="diagram-elt">
+                                <button class="copy-btn" onclick="copyDiagram('diagram-elt')">📋 Copiar PlantUML</button>
+@startuml
+!theme cerulean-outline
+skinparam backgroundColor #FEFEFE
+
+title Flujo ELT - Extracción, Carga y Transformación
+
+rectangle "FUENTES DE DATOS" as Fuentes #E3F2FD {
+    [ComBase API\n65K+ registros] as ComBase #1565C0
+    [BacDive\nWeb Scraping] as BacDive #1565C0
+    [Sensores IoT\nStreaming MQTT] as Sensores #D84315
+    [LIMS/ERP\nBatch data] as LIMS #6A1B9A
+    [JGI IMG/M\nGenomas] as JGI #2E7D32
+}
+
+cloud "CAPA DE INGESTA" as Ingesta #FFF3E0 {
+    [Apache Airflow\nOrquestación] as Airflow #F57C00
+    [Apache Kafka\nStreaming] as Kafka #F57C00
+    [Conectores\nAPI/DB/Files] as Conectores #F57C00
+}
+
+database "DATA LAKE\n(Zona Landing)" as Lake #E8F5E9 {
+    folder "Raw Data" {
+        [CSV/JSON\nComBase] as Raw1
+        [Parquet\nSensores] as Raw2
+        [Excel\nLaboratorio] as Raw3
+    }
+}
+
+rectangle "TRANSFORMACIÓN" as Transform #F3E5F5 {
+    [dbt\nSQL Models] as dbt #6A1B9A
+    [Spark\nBig Data] as Spark #6A1B9A
+    [Validación\nCalidad] as Validacion #6A1B9A
+}
+
+database "DATA WAREHOUSE" as Warehouse #E8F5E9 {
+    package "Silver Layer" {
+        [Dimensión\nMicroorganismo] as DimMicro
+        [Dimensión\nProceso] as DimProceso
+        [Dimensión\nTiempo] as DimTiempo
+    }
+    package "Gold Layer" {
+        [Hechos\nCinética] as FactCin
+        [Hechos\nRendimiento] as FactRen
+    }
+}
+
+database "FEATURE STORE" as FeatureStore #E8F5E9 {
+    [Offline Store\nEntrenamiento ML] as Offline
+    [Online Store\nRedis Cache] as Online
+}
+
+rectangle "CONSUMO" as Consumo #FFEBEE {
+    [Power BI\nDashboards] as PowerBI
+    [Jupyter\nNotebooks] as Jupyter
+    [MLflow\nModelos] as MLflow
+    [SCADA\nControl] as SCADA
+}
+
+Fuentes --> Conectores : Extracción
+Conectores --> Airflow : Orquestación
+Airflow --> Kafka : Streaming
+Airflow --> Lake : Carga Raw
+Lake --> dbt : Transformación
+dbt --> Validacion : Calidad
+Validacion --> Warehouse : Carga Estructurada
+Warehouse --> FeatureStore : Features ML
+FeatureStore --> Consumo : Consumo
+Warehouse --> Consumo : Análisis
+
+note right of Lake
+  **Preservación de linaje:**
+  Datos en formato original
+  con metadatos de origen
+  y timestamp de ingesta
+end note
+
+note bottom of Transform
+  **Procesos clave:**
+  - Limpieza valores faltantes
+  - Normalización T°, pH, Aw
+  - Cálculo μmax, λ, Yx/s
+  - Enriquecimiento genómico
+end note
+
+note bottom of FeatureStore
+  **Dual mode:**
+  Offline: Perfiles históricos
+  completos para training
+  
+  Online: Features de baja
+  latencia (<100ms) para
+  inferencia en tiempo real
+end note
+
+@enduml
+                            </div>
+                            <div class="diagram-description">
+                                <strong>Descripción:</strong> El flujo ELT prioriza la velocidad de ingestión cargando datos en bruto antes de transformarlos. Esto permite <strong>preservar el linaje de datos</strong> (trazabilidad completa desde origen) y realizar múltiples transformaciones posteriores según necesidades analíticas cambiantes. La arquitectura soporta tanto batch (ComBase, BacDive) como streaming (sensores IoT vía Kafka).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tab-arquitectura" class="tab-content">
+                <div class="accordion active">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Diagrama de Arquitectura General de Datos</span>
+                    </div>
+                    <div class="accordion-content" style="max-height: 2000px;">
+                        <div class="accordion-body">
+                            <div class="diagram-title">🏗️ Arquitectura de 5 Capas - Vista Integral</div>
+                            <div class="diagram-container" id="diagram-arq">
+                                <button class="copy-btn" onclick="copyDiagram('diagram-arq')">📋 Copiar PlantUML</button>
+@startuml
+!theme cerulean-outline
+skinparam backgroundColor #FEFEFE
+
+title Arquitectura General de Datos - 5 Capas Funcionales
+
+skinparam rectangle {
+    BackgroundColor<<capa1>> #37474F
+    BackgroundColor<<capa2>> #1565C0
+    BackgroundColor<<capa3>> #6A1B9A
+    BackgroundColor<<capa4>> #D84315
+    BackgroundColor<<capa5>> #2E7D32
+    FontColor White
+}
+
+rectangle "CAPA 1: FUENTES\n\nComBase (65K+)\nBacDive\nJGI IMG/M\nSensores IoT\nLIMS / ERP" as Capa1 <<capa1>>
+
+rectangle "CAPA 2: INGESTA ELT\n\nApache Airflow\nKafka Streaming\ndbt / Spark SQL\nConectores API" as Capa2 <<capa2>>
+
+rectangle "CAPA 3: ALMACENAMIENTO\n\nData Lake (Raw)\nData Warehouse\n(Esquema Estrella)\nFeature Store\n(Online/Offline)" as Capa3 <<capa3>>
+
+rectangle "CAPA 4: ANALYTICS & ML\n\nClasificación Cepas\nPredicción Cinética\nOptimización Bayesiana\nJupyter / MLflow" as Capa4 <<capa4>>
+
+rectangle "CAPA 5: VISUALIZACIÓN\n\nPower BI Ejecutivo\nGrafana Operativo\nApps Web/Móvil\nIntegración SCADA" as Capa5 <<capa5>>
+
+Capa1 --> Capa2 : Extracción
+Capa2 --> Capa3 : Carga & Transformación
+Capa3 --> Capa4 : Datos Curados
+Capa4 --> Capa5 : Insights & Predicciones
+Capa5 --> Capa1 : Feedback Control
+
+note right of Capa1
+  **Datos externos:**
+  Cinética, taxonomía,
+  genómica
+  
+  **Datos internos:**
+  Operación en tiempo real,
+  histórico de procesos
+end note
+
+note right of Capa3
+  **Arquitectura Medallón:**
+  • Bronze: Raw data
+  • Silver: Normalizado
+  • Gold: Agregado analítico
+  
+  **Feature Store dual:**
+  Offline (training) +
+  Online (serving)
+end note
+
+note right of Capa4
+  **Tres capacidades ML:**
+  1. Clasificación: ¿Qué cepa
+     usar para condiciones X?
+  
+  2. Predicción: ¿Cómo crecerá
+     dada curva histórica?
+  
+  3. Optimización: ¿Qué 
+     condiciones maximizan Y?
+end note
+
+note bottom of Capa5
+  **Usuarios:**
+  • Científicos de datos (Jupyter)
+  • Ing. Bioprocesos (Grafana)
+  • Operadores planta (SCADA)
+  • Gerencia (Power BI)
+end note
+
+@enduml
+                            </div>
+                            <div class="diagram-description">
+                                <strong>Descripción:</strong> La arquitectura de 5 capas organiza el flujo de datos desde fuentes heterogéneas hasta usuarios finales. Cada capa tiene responsabilidades específicas y bien definidas, permitiendo <strong>escalabilidad independiente</strong> y <strong>mantenibilidad</strong> del sistema. El flujo es bidireccional: los insights de la capa 5 pueden alimentar controles automatizados de vuelta a los bioreactores (Capa 1).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tab-almacenamiento" class="tab-content">
+                <div class="accordion active">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Diagrama de Detalle de Almacenamiento</span>
+                    </div>
+                    <div class="accordion-content" style="max-height: 2000px;">
+                        <div class="accordion-body">
+                            <div class="diagram-title">💾 Arquitectura de Almacenamiento - Niveles de Madurez</div>
+                            <div class="diagram-container" id="diagram-storage">
+                                <button class="copy-btn" onclick="copyDiagram('diagram-storage')">📋 Copiar PlantUML</button>
+@startuml
+!theme cerulean-outline
+skinparam backgroundColor #FEFEFE
+
+title Arquitectura de Almacenamiento Detallada
+
+package "DATA LAKE" as Lake #E3F2FD {
+    
+    folder "Zona Landing" as Landing {
+        [Datos ComBase\nCSV/JSON] as L1
+        [Datos Sensores\nParquet] as L2
+        [Datos Lab\nExcel] as L3
+    }
+    
+    folder "Zona Staging" as Staging {
+        [Datos normalizados\nSin duplicados\nTipos corregidos] as S1
+    }
+    
+    folder "Zona Archived" as Archived {
+        [Snapshots mensuales\nCompresión\nAuditoría] as A1
+    }
+}
+
+package "DATA WAREHOUSE" as Warehouse #E8F5E9 {
+    
+    package "Capa Silver" as Silver {
+        [Dim_Microorganismo\n(taxonomía, metabolismo)] as DimMicro
+        [Dim_Proceso\n(contexto operacional)] as DimProceso
+        [Dim_Tiempo\n(jerarquías temporales)] as DimTiempo
+    }
+    
+    package "Capa Gold" as Gold {
+        [Fact_Cinética\n(OD, pH, biomasa\ncada 15 min)] as FactCin
+        [Fact_Rendimiento\n(μmax, λ, Yx/s\npor batch)] as FactRen
+    }
+}
+
+package "FEATURE STORE" as Feature #F3E5F5 {
+    
+    [Offline Store\nPerfiles históricos\ncompletos\nEntrenamiento ML] as Offline
+    
+    [Online Store\nRedis Cache\nLatencia <100ms\nInferencia RT] as Online
+}
+
+Landing --> Staging : Validación
+Staging --> Archived : Archivado
+Staging --> Silver : Transformación
+Silver --> Gold : Agregación
+Gold --> Offline : Features históricas
+Gold --> Online : Features tiempo real
+
+note right of Landing
+  **Preservación total:**
+  Datos originales sin
+  modificación para
+  trazabilidad y
+  re-procesamiento
+end note
+
+note bottom of Silver
+  **Modelo dimensional:**
+  Dimensiones lentamente
+  cambiantes (SCD Tipo 2)
+  para historial completo
+  de atributos de cepas
+end note
+
+note bottom of Gold
+  **Tablas de hechos:**
+  • Cinética: granularidad
+    alta (15 min) para
+    análisis de curvas
+    
+  • Rendimiento: granularidad
+    batch para reporting
+    ejecutivo
+end note
+
+note right of Feature
+  **Consistencia Train/Serve:**
+  Mismo código de 
+  transformación en 
+  offline y online evita
+  "training-serving skew"
+end note
+
+@enduml
+                            </div>
+                            <div class="diagram-description">
+                                <strong>Descripción:</strong> El almacenamiento implementa una <strong>arquitectura medallón</strong> (Bronze-Silver-Gold) que gradualmente aumenta la calidad y estructuración de los datos. El <strong>Feature Store dual</strong> es crítico para ML: el offline store entrena modelos con datos históricos completos, mientras el online store (Redis) sirve features de baja latencia para predicciones en tiempo real durante la operación del bioreactor, asegurando consistencia entre entrenamiento e inferencia.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Datos -->
+        <section class="section fade-in-scroll" id="datos">
+            <h2 class="section-title">
+                <span class="icon">📚</span>
+                Ecosistema Integrado de Datos
+            </h2>
+            
+            <p class="text-block">
+                El proyecto integra <strong>seis fuentes de datos heterogéneas</strong>, combinando repositorios científicos internacionales, bases de datos gubernamentales y datos operativos en tiempo real. Esta diversidad permite construir modelos robustos que capturan la variabilidad biológica inherente mientras incorporan el contexto operativo industrial.
+            </p>
+            
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Ver detalle completo de fuentes de datos</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="card-grid">
+                            <div class="interactive-card">
+                                <span class="card-icon">🇺🇸</span>
+                                <div class="card-title">ComBase - USDA</div>
+                                <div class="card-content">
+                                    Base de datos predictiva más grande del mundo para microbiología de alimentos y fermentación.
+                                </div>
+                                <div class="card-meta">
+                                    <span class="tag">65,000+ registros</span>
+                                    <span class="tag">Cinética de crecimiento</span>
+                                </div>
+                            </div>
+                            
+                            <div class="interactive-card">
+                                <span class="card-icon">🇩🇪</span>
+                                <div class="card-title">BacDive - DSMZ</div>
+                                <div class="card-content">
+                                    Base de datos taxonómica y fisiológica de cultivos bacterianos y arqueas.
+                                </div>
+                                <div class="card-meta">
+                                    <span class="tag">80,000+ cepas</span>
+                                    <span class="tag">Caracterización</span>
+                                </div>
+                            </div>
+                            
+                            <div class="interactive-card">
+                                <span class="card-icon">🧬</span>
+                                <div class="card-title">JGI IMG/M</div>
+                                <div class="card-content">
+                                    Sistema de análisis de genomas y metagenomas microbianos del DOE.
+                                </div>
+                                <div class="card-meta">
+                                    <span class="tag">Genomas integrados</span>
+                                    <span class="tag">Anotación funcional</span>
+                                </div>
+                            </div>
+                            
+                            <div class="interactive-card">
+                                <span class="card-icon">📊</span>
+                                <div class="card-title">UCI ML Repository</div>
+                                <div class="card-content">
+                                    Datasets clásicos de clasificación microbiana (Ecoli, Yeast).
+                                </div>
+                                <div class="card-meta">
+                                    <span class="tag">3,000+ instancias</span>
+                                    <span class="tag">Benchmarking</span>
+                                </div>
+                            </div>
+                            
+                            <div class="interactive-card">
+                                <span class="card-icon">🖼️</span>
+                                <div class="card-title">Kaggle Datasets</div>
+                                <div class="card-content">
+                                    Repositorios de imágenes microscópicas de microorganismos etiquetadas.
+                                </div>
+                                <div class="card-meta">
+                                    <span class="tag">25,000+ imágenes</span>
+                                    <span class="tag">Deep Learning</span>
+                                </div>
+                            </div>
+                            
+                            <div class="interactive-card">
+                                <span class="card-icon">📡</span>
+                                <div class="card-title">Sensores IoT & LIMS</div>
+                                <div class="card-content">
+                                    Datos en tiempo real de bioreactores y sistemas de gestión de laboratorio.
+                                </div>
+                                <div class="card-meta">
+                                    <span class="tag">Streaming</span>
+                                    <span class="tag">Operacional</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Arquitectura Interactiva -->
+        <section class="section fade-in-scroll" id="arquitectura" style="background: #fafafa;">
+            <h2 class="section-title">
+                <span class="icon">🏗️</span>
+                Arquitectura de 5 Capas Interactiva
+            </h2>
+            
+            <p class="text-block">
+                Pasa el mouse sobre cada capa para ver detalles técnicos adicionales. Haz clic para expandir información sobre tecnologías específicas.
+            </p>
+            
+            <div class="arch-layer layer-5" onclick="toggleLayer(this)">
+                <h4>📊 Capa 5: Visualización y Toma de Decisiones</h4>
+                <p>Interfaces para científicos de datos, ingenieros de bioprocesos y gerencia.</p>
+                <div class="layer-details">
+                    <strong>Tecnologías:</strong> Power BI (dashboards ejecutivos), Grafana (monitoreo 24/7), SCADA (control automatizado).<br>
+                    <strong>Usuarios:</strong> Científicos de datos, Ing. Bioprocesos, Operadores, Gerencia.
+                </div>
+            </div>
+            
+            <div class="arch-layer layer-4" onclick="toggleLayer(this)">
+                <h4>🤖 Capa 4: Analytics y Machine Learning</h4>
+                <p>Desarrollo y despliegue de modelos predictivos y optimización.</p>
+                <div class="layer-details">
+                    <strong>Capacidades:</strong> Clasificación de cepas óptimas, predicción de curvas de crecimiento, optimización bayesiana.<br>
+                    <strong>Stack:</strong> Python, Scikit-learn, TensorFlow, MLflow, Jupyter.
+                </div>
+            </div>
+            
+            <div class="arch-layer layer-3" onclick="toggleLayer(this)">
+                <h4>💾 Capa 3: Almacenamiento Jerárquico</h4>
+                <p>Arquitectura medallón: Data Lake → Data Warehouse → Feature Store.</p>
+                <div class="layer-details">
+                    <strong>Niveles:</strong> Bronze (raw), Silver (normalizado), Gold (agregado).<br>
+                    <strong>Feature Store:</strong> Offline (training) + Online Redis (serving <100ms).
+                </div>
+            </div>
+            
+            <div class="arch-layer layer-2" onclick="toggleLayer(this)">
+                <h4>⚡ Capa 2: Ingesta y Transformación ELT</h4>
+                <p>Orquestación de flujos de datos desde múltiples fuentes heterogéneas.</p>
+                <div class="layer-details">
+                    <strong>Procesos:</strong> Apache Airflow (orquestación), Kafka (streaming), dbt (transformación SQL), Spark (big data).<br>
+                    <strong>Flujo:</strong> Extracción → Carga raw → Transformación → Validación.
+                </div>
+            </div>
+            
+            <div class="arch-layer layer-1" onclick="toggleLayer(this)">
+                <h4>🌐 Capa 1: Fuentes de Datos Diversas</h4>
+                <p>Ecosistema heterogéneo de datos científicos y operativos.</p>
+                <div class="layer-details">
+                    <strong>Externas:</strong> ComBase, BacDive, JGI IMG, NCBI, KEGG.<br>
+                    <strong>Internas:</strong> Sensores IoT, LIMS, ERP, registros históricos.
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contexto -->
+        <section class="section fade-in-scroll" id="contexto">
+            <h2 class="section-title">
+                <span class="icon">🌍</span>
+                Pertinencia Global y Nacional
+            </h2>
+            
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Ver análisis de contexto internacional y nacional</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                            <div style="background: #E3F2FD; padding: 25px; border-radius: 12px; border-top: 5px solid #1565C0;">
+                                <h3 style="color: #1565C0; margin-bottom: 15px;">🌎 Contexto Internacional</h3>
+                                <ul style="list-style: none; line-height: 2;">
+                                    <li>📈 Mercado Big Data Biotech: <strong>$18.9B (2027)</strong></li>
+                                    <li>📊 Crecimiento anual: <strong>12.4% CAGR</strong></li>
+                                    <li>💰 Inversión UE: <strong>€4B</strong></li>
+                                    <li>🧬 Digital Twins: <strong>+35% anual</strong></li>
+                                </ul>
+                                <p style="margin-top: 15px; font-size: 0.95em; color: #555;">
+                                    Tendencias: IA generativa + CRISPR, gemelos digitales de bioreactores, optimización autónoma.
+                                </p>
+                            </div>
+                            
+                            <div style="background: #FFF3E0; padding: 25px; border-radius: 12px; border-top: 5px solid #F57C00;">
+                                <h3 style="color: #E65100; margin-bottom: 15px;">🇨🇴 Oportunidad Colombia</h3>
+                                <ul style="list-style: none; line-height: 2;">
+                                    <li>🌾 Residuos agro: <strong>14M ton/año</strong></li>
+                                    <li>💊 Dependencia fármacos: <strong>85% importados</strong></li>
+                                    <li>🚀 Bioinsumos: <strong>$200M (+25%)</strong></li>
+                                    <li>🔬 Biodiversidad: <strong>55K+ especies</strong></li>
+                                </ul>
+                                <p style="margin-top: 15px; font-size: 0.95em; color: #555;">
+                                    Ventaja: Costo operativo 40% menor vs. EE.UU. para plantas piloto.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 25px; padding: 20px; background: #E8F5E9; border-radius: 10px;">
+                            <h4 style="color: #2E7D32; margin-bottom: 15px;">🎯 Sectores de Alto Impacto en Colombia</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                                <span style="background: white; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🍬 Agroindustria</span>
+                                <span style="background: white; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">💊 Fármacos Genéricos</span>
+                                <span style="background: white; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🍺 Bebidas Fermentadas</span>
+                                <span style="background: white; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🌿 Bioinsumos</span>
+                                <span style="background: white; padding: 10px 20px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">🧪 Bioplásticos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- KPIs -->
+        <section class="kpi-section fade-in-scroll" id="impacto">
+            <h2>🚀 Impacto Esperado del Proyecto</h2>
+            <p class="kpi-intro">
+                Transformando datos microbiológicos en decisiones industriales inteligentes mediante arquitecturas de información escalables.
+            </p>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-number counter">-40%</span>
+                    <div class="kpi-label">Reducción de Costos</div>
+                    <div class="kpi-desc">
+                        Disminución de experimentos de ensayo-error. Ahorro estimado: <strong>$600,000 USD anuales</strong> por línea de producción.
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-number counter">+25%</span>
+                    <div class="kpi-label">Incremento Productividad</div>
+                    <div class="kpi-desc">
+                        Mayor throughput mediante optimización. Capacidad adicional: <strong>5 batches extra por mes</strong>.
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-number counter">92%</span>
+                    <div class="kpi-label">Precisión Predictiva</div>
+                    <div class="kpi-desc">
+                        Exactitud del modelo vs. <strong>70% de métodos empíricos tradicionales</strong>. Reduce incertidumbre en escalamiento.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Actualizado -->
+            <div class="footer-info">
+                <div class="footer-grid">
+                    <div class="footer-block">
+                        <h4>🎓 Institución</h4>
+                        <p>
+                            Universidad de América<br>
+                            Fundación Universitaria<br>
+                            Bogotá, Colombia
+                        </p>
+                    </div>
+                    <div class="footer-block">
+                        <h4>📚 Programa Académico</h4>
+                        <p>
+                            <strong>Programa:</strong> Ingeniería Química<br>
+                            <strong>Asignatura:</strong> Arquitectura de la Información (Big Data)<br>
+                            <strong>Docente:</strong> Melisa Bautista
+                        </p>
+                    </div>
+                    <div class="footer-block">
+                        <h4>📅 Información</h4>
+                        <p>
+                            Año: 2026<br>
+                            Proyecto: Taller 1 Big Data<br>
+                            Sector: Biotecnología Industrial
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="authors-highlight">
+                    <h3>👥 Integrantes</h3>
+                    <p style="font-size: 1.1em; line-height: 2;">
+                        <strong>Esteban Alejandro Gonzalez Correa</strong> (Código: 6221244)<br>
+                        <strong>Maria Alejandra Molina Martinez</strong> (Código: 6221284)
+                    </p>
+                </div>
+                
+                <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">
+                    © 2026 - Todos los derechos reservados
+                </p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Scroll to top button -->
+    <div class="scroll-top" onclick="scrollToTop()">↑</div>
+    
+    <script>
+        // Acordeones
+        function toggleAccordion(element) {
+            const accordion = element.parentElement;
+            accordion.classList.toggle('active');
+            const content = element.nextElementSibling;
+            if (accordion.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = 0;
+            }
+        }
+        
+        // Tabs
+        function showTab(tabId) {
+            // Ocultar todos los tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar el seleccionado
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Copiar diagrama
+        function copyDiagram(containerId) {
+            const container = document.getElementById(containerId);
+            const text = container.innerText.replace('📋 Copiar PlantUML', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Diagrama PlantUML copiado al portapapeles. Pégalo en plantuml.com para visualizar.');
+            });
+        }
+        
+        // Toggle detalle en cards
+        function toggleDetail(card) {
+            const detail = card.querySelector('.detail-content');
+            if (detail.style.display === 'none') {
+                detail.style.display = 'block';
+                card.style.background = '#f0f8ff';
+            } else {
+                detail.style.display = 'none';
+                card.style.background = 'white';
+            }
+        }
+        
+        // Toggle layer details
+        function toggleLayer(layer) {
+            const details = layer.querySelector('.layer-details');
+            if (details.style.maxHeight === '0px' || !details.style.maxHeight) {
+                details.style.maxHeight = '200px';
+            } else {
+                details.style.maxHeight = '0px';
+            }
+        }
+        
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Mostrar/ocultar botón scroll
+        window.addEventListener('scroll', () => {
+            const scrollBtn = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+        
+        // Animación al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in-scroll').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Inicializar acordeones abiertos en diagramas
+        document.querySelectorAll('.accordion.active .accordion-content').forEach(content => {
+            content.style.maxHeight = content.scrollHeight + "px";
+        });
+    </script>
+</body>
+</html>
